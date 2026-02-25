@@ -9,7 +9,7 @@ export default defineConfig({
     },
   },
   preview: {
-    allowedHosts: ['all'],
+    allowedHosts: true,
   },
   test: {
     globals: true,
