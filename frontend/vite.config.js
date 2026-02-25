@@ -8,6 +8,9 @@ export default defineConfig({
       '/api': 'http://localhost:5001',
     },
   },
+  preview: {
+    allowedHosts: ['all'],
+  },
   test: {
     globals: true,
     environment: 'jsdom',
