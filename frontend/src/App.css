@@ -1,0 +1,289 @@
+/* ── Reset & Base ─────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'Inter', system-ui, sans-serif;
+  background: #0f0f13;
+  color: #e2e2e8;
+  min-height: 100vh;
+}
+
+/* ── App Shell ────────────────────────────────────────────────── */
+.app {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+/* ── Header ───────────────────────────────────────────────────── */
+.app-header {
+  text-align: center;
+  padding: 48px 16px 32px;
+  background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+  border-bottom: 1px solid #ffffff18;
+}
+
+.app-title {
+  font-size: clamp(2rem, 5vw, 3rem);
+  font-weight: 700;
+  background: linear-gradient(135deg, #a78bfa, #60a5fa, #34d399);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin-bottom: 8px;
+}
+
+.title-icon { -webkit-text-fill-color: initial; }
+
+.app-subtitle {
+  color: #94a3b8;
+  font-size: 1rem;
+}
+
+/* ── Main Layout ──────────────────────────────────────────────── */
+.app-main {
+  flex: 1;
+  max-width: 1100px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 40px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 48px;
+}
+
+/* ── Input Form ───────────────────────────────────────────────── */
+.input-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.input-wrapper {
+  position: relative;
+}
+
+.prompt-textarea {
+  width: 100%;
+  padding: 16px;
+  background: #1e1e2e;
+  border: 1px solid #3b3b5e;
+  border-radius: 12px;
+  color: #e2e2e8;
+  font-size: 1rem;
+  font-family: inherit;
+  resize: vertical;
+  outline: none;
+  transition: border-color 0.2s;
+  line-height: 1.6;
+}
+
+.prompt-textarea:focus { border-color: #a78bfa; }
+.prompt-textarea::placeholder { color: #64648a; }
+.prompt-textarea:disabled { opacity: 0.5; cursor: not-allowed; }
+
+.char-count {
+  position: absolute;
+  bottom: 10px;
+  right: 14px;
+  font-size: 0.75rem;
+  color: #64648a;
+  pointer-events: none;
+}
+
+.generate-btn {
+  align-self: flex-end;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 28px;
+  background: linear-gradient(135deg, #7c3aed, #2563eb);
+  color: #fff;
+  border: none;
+  border-radius: 10px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: opacity 0.2s, transform 0.1s;
+}
+
+.generate-btn:hover:not(:disabled) { opacity: 0.9; transform: translateY(-1px); }
+.generate-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+/* ── Spinner ──────────────────────────────────────────────────── */
+.spinner {
+  width: 16px;
+  height: 16px;
+  border: 2px solid #ffffff50;
+  border-top-color: #fff;
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+}
+
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* ── Result / Error Box ───────────────────────────────────────── */
+.result-box {
+  margin-top: 24px;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid #3b3b5e;
+  background: #1e1e2e;
+}
+
+.error-box {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 20px;
+  border-color: #ef444440;
+  background: #1e1e2e;
+}
+
+.error-icon { font-size: 1.4rem; }
+
+.image-box { display: flex; flex-direction: column; }
+
+.generated-image {
+  width: 100%;
+  max-height: 560px;
+  object-fit: contain;
+  background: #0f0f13;
+  display: block;
+}
+
+.image-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 18px;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.image-prompt {
+  font-size: 0.9rem;
+  color: #94a3b8;
+  font-style: italic;
+  flex: 1;
+}
+
+.download-btn {
+  padding: 8px 18px;
+  background: #1e293b;
+  border: 1px solid #3b3b5e;
+  border-radius: 8px;
+  color: #e2e2e8;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: background 0.2s;
+  white-space: nowrap;
+}
+
+.download-btn:hover { background: #2d3748; }
+
+/* ── History ──────────────────────────────────────────────────── */
+.history-title {
+  font-size: 1.4rem;
+  font-weight: 600;
+  margin-bottom: 20px;
+  color: #a78bfa;
+}
+
+.history-empty {
+  text-align: center;
+  padding: 48px 0;
+  color: #64648a;
+}
+
+.history-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 20px;
+}
+
+.history-card {
+  background: #1e1e2e;
+  border: 1px solid #3b3b5e;
+  border-radius: 12px;
+  overflow: hidden;
+  transition: transform 0.2s, border-color 0.2s;
+}
+
+.history-card:hover { transform: translateY(-3px); border-color: #7c3aed; }
+
+.history-img {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+  display: block;
+  background: #0f0f13;
+}
+
+.history-card-body { padding: 12px; }
+
+.history-prompt {
+  font-size: 0.82rem;
+  color: #94a3b8;
+  margin-bottom: 10px;
+  line-height: 1.5;
+}
+
+.history-card-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.history-date { font-size: 0.75rem; color: #64648a; }
+
+.delete-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 1rem;
+  opacity: 0.5;
+  transition: opacity 0.2s;
+  padding: 2px 6px;
+}
+
+.delete-btn:hover { opacity: 1; }
+
+/* ── Pagination ───────────────────────────────────────────────── */
+.pagination {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  margin-top: 32px;
+}
+
+.page-btn {
+  padding: 8px 20px;
+  background: #1e1e2e;
+  border: 1px solid #3b3b5e;
+  border-radius: 8px;
+  color: #e2e2e8;
+  cursor: pointer;
+  font-size: 0.9rem;
+  transition: background 0.2s;
+}
+
+.page-btn:hover:not(:disabled) { background: #2d3748; }
+.page-btn:disabled { opacity: 0.35; cursor: not-allowed; }
+.page-info { font-size: 0.9rem; color: #94a3b8; }
+
+/* ── Footer ───────────────────────────────────────────────────── */
+.app-footer {
+  text-align: center;
+  padding: 24px;
+  font-size: 0.8rem;
+  color: #44445a;
+  border-top: 1px solid #ffffff0d;
+}
+
+/* ── Responsive ───────────────────────────────────────────────── */
+@media (max-width: 600px) {
+  .generate-btn { width: 100%; justify-content: center; }
+  .history-grid { grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); }
+}
