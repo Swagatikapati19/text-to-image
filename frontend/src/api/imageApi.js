@@ -1,6 +1,10 @@
 import axios from 'axios';
 
-const BASE = '/api';
+// In dev, Vite proxy forwards /api → localhost:5001
+// In production (Render), set VITE_API_URL to your backend URL e.g. https://your-backend.onrender.com
+const BASE = import.meta.env.VITE_API_URL
+  ? `${import.meta.env.VITE_API_URL}/api`
+  : '/api';
 
 export const generateImage = (prompt) =>
   axios.post(`${BASE}/generate`, { prompt }).then((r) => r.data);
